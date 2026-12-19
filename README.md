@@ -33,6 +33,25 @@ For frontend development, run `npm ci` and `npm run dev` (or `npm run build`).
 
 Optional demo data: `php artisan db:seed --class=MihbarDemoSeeder` on an empty local database only. Never use demo credentials in production.
 
+## Reading demo
+
+<img src="public/mihbar/icon.svg" width="56" alt="Mihbar logo">
+
+```mermaid
+flowchart LR
+    Catalog["المقالات"] --> Read["قراءة مقال"]
+    Read --> Save["حفظ في المتصفح"]
+    Save --> Saved["المحفوظات"]
+    Saved --> Read
+```
+
+1. On a local installation with sample articles, open `/articles` and select a title.
+2. Save the article, then open `/saved` and refresh. The same browser profile should retain the entry.
+3. Open `/saved` in a fresh browser profile. Expect the empty state **احفظ مقالًا لتعود إليه هنا.**
+4. Return to the first profile and remove the saved entry.
+
+The [browser script](public/mihbar/site.js) stores the list under `mihbar.saved`. The [saved page](resources/views/saved.blade.php) provides the list container and empty state.
+
 ## Design and architecture
 
 - [Arabic visual identity guide](محبر.md)
