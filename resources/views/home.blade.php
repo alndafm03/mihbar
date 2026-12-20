@@ -9,7 +9,7 @@
     <p>{{ $lead->intro ?: $lead->excerpt(155) }}</p>
     <div class="row"><a class="primary" href="{{ route('articles.show',$lead) }}">اقرأ المقال <x-icon name="arrow"/></a><span class="meta">{{ $lead->duration() }}</span></div>
  </div>
- <img fetchpriority="high" src="{{ asset('mihbar/'.$lead->artwork().'.webp') }}" alt="">
+ <img fetchpriority="high" src="{{ $lead->coverUrl() }}" alt="">
 </section>
 @if($articles->isNotEmpty())
 <section class="block-section">

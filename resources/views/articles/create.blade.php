@@ -5,7 +5,7 @@
 @section('content')
     <h1 class="text-2xl font-black mb-6">كتابة مقال جديد</h1>
 
-    <form action="{{ route('articles.store') }}" method="POST" class="surface border rounded-xl p-6 space-y-4">
+    <form enctype="multipart/form-data" action="{{ route('articles.store') }}" method="POST" class="surface border rounded-xl p-6 space-y-4">
         @csrf
         <div>
             <label for="title" class="block text-sm font-bold mb-1">العنوان</label>

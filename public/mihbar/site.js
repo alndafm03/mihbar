@@ -86,3 +86,31 @@ function render() {
 window.addEventListener('pageshow',render);
 window.addEventListener('storage',render);
 render();
+
+const coverFile = byId('cover-file');
+if (coverFile) {
+    const preview = byId('cover-preview');
+    const upload = document.querySelector('[name="cover"][value="upload"]');
+    let objectUrl;
+    function updatePreview() {
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+        const file = coverFile.files[0];
+        preview.hidden = !file;
+        if (file) {
+            upload.checked = true;
+            objectUrl = URL.createObjectURL(file);
+            preview.src = objectUrl;
+        } else {
+            preview.removeAttribute('src');
+        }
+        coverFile.required = upload.checked;
+    }
+    coverFile.addEventListener('change', updatePreview);
+    for (const radio of document.querySelectorAll('[name="cover"]')) {
+        radio.addEventListener('change', () => {
+            if (!upload.checked) coverFile.value = '';
+            updatePreview();
+        });
+    }
+    updatePreview();
+}

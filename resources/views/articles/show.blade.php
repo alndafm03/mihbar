@@ -4,7 +4,7 @@
 
 @section('content')
 @push('head')
-<meta property="og:image" content="{{ asset('mihbar/'.$article->artwork().'-share.jpg') }}">
+<meta property="og:image" content="{{ $article->coverUrl('share') }}">
 <meta property="og:title" content="{{ $article->title }} | محبر">
 <meta property="og:description" content="{{ $article->intro ?: $article->excerpt() }}">
 @endpush
@@ -16,12 +16,14 @@
         <div class="row byline">
             <a href="{{ route('profile.show',$article->user) }}">{{ $article->user->name }}</a>
             <span class="meta">{{ $article->digits($article->created_at->format('Y/m/d')) }} · {{ $article->duration() }}</span>
-            <button class="push row" id="save" data-id="{{ $article->id }}" data-image="{{ asset('mihbar/'.$article->artwork().'-card.webp') }}" aria-pressed="false"><x-icon name="saved"/><span>حفظ</span></button>
+            <button class="push row" id="save" data-id="{{ $article->id }}" data-image="{{ $article->coverUrl('card') }}" aria-pressed="false"><x-icon name="saved"/><span>حفظ</span></button>
         </div>
     </div>
     <figure>
-        <img src="{{ asset('mihbar/'.$article->artwork().'.webp') }}" alt="{{ $article::COVERS[$article->artwork()] }}">
+        <img src="{{ $article->coverUrl() }}" alt="{{ $article->uploadedCover() ? $article->title : $article::COVERS[$article->artwork()] }}">
+        @unless($article->uploadedCover())
         <figcaption class="meta">{{ $article::COVERS[$article->artwork()] }} · رسم محبر</figcaption>
+        @endunless
     </figure>
     <div class="narrow">
         <div class="reading">

@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * @use HasFactory<\Database\Factories\ArticleFactory>
@@ -35,6 +36,27 @@ class Article extends Model
         'grove' => 'شجر السرو عند الغروب',
     ];
 
+    public function uploadedCover(): ?string
+    {
+        return preg_match('/^[a-f0-9]{24}\.(jpg|png|webp)$/D', $this->cover ?? '')
+            ? 'covers/'.$this->cover : null;
+    }
+
+    public function coverUrl(string $variant = 'full'): string
+    {
+        if ($path = $this->uploadedCover()) {
+            return asset('storage/'.$path);
+        }
+
+        $suffix = match ($variant) {
+            'card' => '-card.webp',
+            'share' => '-share.jpg',
+            default => '.webp',
+        };
+
+        return asset('mihbar/'.$this->artwork().$suffix);
+    }
+
     public function artwork(): string
     {
         if (isset(self::COVERS[$this->cover])) {
@@ -60,6 +82,12 @@ class Article extends Model
     }
 
     protected static function booted(): void{
+        static::deleted(function (Article $article) {
+            if ($path = $article->uploadedCover()) {
+                Storage::disk('public')->delete($path);
+            }
+        });
+
         static::creating(function(Article $article){
             $base=Str::slug($article->title)?:'artical';
             $slug = Str::substr($base,0,255);

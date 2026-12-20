@@ -5,7 +5,7 @@
 @section('content')
     <h1 class="text-2xl font-black mb-6">تعديل المقال</h1>
 
-    <form action="{{ route('articles.update', $article) }}" method="POST" class="surface border rounded-xl p-6 space-y-4">
+    <form enctype="multipart/form-data" action="{{ route('articles.update', $article) }}" method="POST" class="surface border rounded-xl p-6 space-y-4">
         @csrf
         @method('PUT')
         <div>

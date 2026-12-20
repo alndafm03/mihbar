@@ -101,3 +101,7 @@ php artisan db:seed --class=MihbarDemoSeeder
 ```
 
 للتطوير استخدم npm ci ثم npm run dev أو npm run build. المصادر في resources/css وresources/js. عند تعديل التصميم أعد بناء Vite. جرى التحقق محليًا من البناء والترحيلات وتصفّح القوالب والنشر والتعديل والحفظ على SQLite وChromium.
+
+## رفع أغلفة المقالات
+
+نفّذ `php artisan storage:link` مرة واحدة إذا لم يكن رابط public/storage موجودًا. احفظ مجلد storage/app/public/covers في مساحة دائمة قابلة للكتابة عند النشر. تظهر الصور علنًا. يقبل النموذج JPG وPNG وWebP بحد أقصى ٢ ميغابايت و٦٠٠٠ بكسل لكل بُعد. اختر غلافًا مقترحًا أو تلقائيًا لإزالة الصورة المرفوعة عند حفظ التعديل.
